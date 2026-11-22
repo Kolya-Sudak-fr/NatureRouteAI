@@ -2,9 +2,17 @@
 
 NatureRouteAI is an iOS app for planning multi-day nature trips. Choose a city, trip length, transport mode, and nature preferences to build a route from real OpenTripMap places.
 
+## Screenshots
+
+| Home | Planner |
+|:---:|:---:|
+| ![Home screen with the trip assistant](docs/screenshots/home.png) | ![Route planner](docs/screenshots/planner.png) |
+
 ## Current MVP
 
-- Search for mountains, forests, lakes, waterfalls, and national parks within 50 km of a city.
+- Describe a trip in one sentence on the home screen, for example "I'm in Middelburg, castles and abbeys for 2 days". The app asks for the city only when it is missing.
+- Pick a transport mode in a popup; the app builds up to three route options (Shorter, Standard, Longer) that do not repeat stops.
+- Search for mountains, forests, lakes, waterfalls, castles and abbeys, and historic sites within 50 km of a city.
 - Distribute unique stops across requested days; return a partial route when there are not enough places.
 - Use MapKit travel distance and estimated travel time to rank nearby candidates for walking, cycling, and driving.
 - Show each day's stops with MapKit travel distance and time, and draw successfully calculated within-day route segments on a map.
@@ -12,7 +20,7 @@ NatureRouteAI is an iOS app for planning multi-day nature trips. Choose a city, 
 - Save, reopen, and delete routes locally with SwiftData.
 - Show user-facing search, routing, save, and delete states.
 
-Route generation is data-driven and deterministic. It does not currently use an LLM or claim to find a “perfect” route.
+Route generation is data-driven and deterministic: places come from OpenTripMap and travel times from MapKit. The language model is used only to read the sentence you type (city, interests, trip length). Where Apple Intelligence is available (iOS 26 or later, supported iPhone) it runs on the device, with no API key and no network request; otherwise keyword rules do the same job. The model never adds places, dates or facts. The app does not claim to find a “perfect” route.
 
 ## Requirements
 
